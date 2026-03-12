@@ -15,6 +15,7 @@ import { NgFor } from '@angular/common';
 import Swal from 'sweetalert2'
 import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
 import {MatTableDataSource, MatTableModule} from '@angular/material/table';
+import {MatIconModule} from '@angular/material/icon';
 
 
 
@@ -37,6 +38,7 @@ import {MatTableDataSource, MatTableModule} from '@angular/material/table';
     MatPaginator,
     MatPaginatorModule,
     MatTableModule,
+    MatIconModule,
     NgFor,
     RouterLink,
   ],

@@ -1,10 +1,141 @@
-.spacer {
-    flex: 1 1 auto;
-    
+/* ── App Shell ────────────────────────────────────────────── */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #0a0a12;
+  color: #ecf0f1;
 }
 
-h1 {
-    background-color: orange;
-    height: 100px;
+/* ── Navbar ───────────────────────────────────────────────── */
+.top-toolbar {
+  background: rgba(6, 6, 14, 0.97) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-button {
+  color: #764ba2 !important;
+}
+
+.logo-text {
+  font-size: 1.4em;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-left: 6px;
+  color: #fff;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.top-toolbar a {
+  margin: 0 4px;
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9aa3b2 !important;
+  transition: color 0.15s ease;
+}
+
+.top-toolbar a:hover {
+  color: #fff !important;
+}
+
+@media (max-width: 900px) {
+  .top-toolbar a {
+    font-size: 0.72em;
+    margin: 0 2px;
+  }
+}
+
+/* ── Router outlet ────────────────────────────────────────── */
+router-outlet + * {
+  flex: 1;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.footer {
+  margin-top: auto;
+  background: #060610;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  padding: 48px 32px;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+  color: #ecf0f1;
+}
+
+.footer-section h3 {
+  color: #764ba2;
+  margin-bottom: 14px;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footer-section p {
+  margin: 7px 0;
+  line-height: 1.7;
+  font-size: 0.88em;
+  color: #7a8395;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.social-links span {
+  cursor: pointer;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  font-size: 0.82em;
+  color: #7a8395;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-links span:hover {
+  background: rgba(118, 75, 162, 0.12);
+  color: #764ba2;
+  border-color: rgba(118, 75, 162, 0.25);
+}
+
+/* ── Responsive footer ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    padding: 32px 20px;
+  }
+
+  .footer-section {
+    margin-bottom: 24px;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
 }

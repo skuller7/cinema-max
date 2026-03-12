@@ -1,0 +1,15 @@
+.coming-soon-container {
+  padding: 40px 20px;
+  color: #ecf0f1;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.movie-card img {
+  height: 200px;
+  object-fit: cover;
+}

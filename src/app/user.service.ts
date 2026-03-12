@@ -22,9 +22,9 @@ export class UserService {
     let json = localStorage.getItem('users')
     if (json == null) {
       const defaultUser = {
-        email: 'uros.zigic.22@singimail.rs',
+        email: 'test@gmail.com',
         name: 'Uros Zigic',
-        password: 'uroszigic'
+        password: 'test'
         
       }
       localStorage.setItem('users', JSON.stringify([defaultUser]))

@@ -1,8 +1,33 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { 
-    margin: 0; 
-    font-family: Roboto, "Helvetica Neue", sans-serif;
-    background-color: darkred;
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #0a0a12;
+  color: #ecf0f1;
+}
+
+/* Global Material Theme Overrides */
+.mat-mdc-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mat-mdc-button {
+  border-radius: 8px;
+}
+
+.mat-mdc-toolbar {
+  background: rgba(6, 6, 14, 0.97);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }

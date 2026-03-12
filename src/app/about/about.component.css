@@ -7,3 +7,22 @@ ul {
     background-size: cover;
     height: 50vw;
 }
+
+.faq {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.faq-item {
+  margin-bottom: 30px;
+}
+
+.faq-item h2 {
+  color: #3498db;
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  line-height: 1.6;
+}

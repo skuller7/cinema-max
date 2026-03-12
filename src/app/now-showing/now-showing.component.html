@@ -1,0 +1,78 @@
+<!-- Page Header -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="header-left">
+      <mat-icon>movie_filter</mat-icon>
+      <div>
+        <h1>Now Showing</h1>
+        <p>Book your tickets for the latest films in cinemas</p>
+      </div>
+    </div>
+    <a mat-stroked-button routerLink="/search" class="filter-btn">
+      <mat-icon>tune</mat-icon> Filter Movies
+    </a>
+  </div>
+</div>
+
+<!-- Featured / Popular -->
+<div class="section-wrap">
+  <div class="section-label">
+    <span class="label-line"></span>
+    <span class="label-text">Featured This Week</span>
+    <span class="label-line"></span>
+  </div>
+
+  <div class="featured-grid" *ngIf="!loading">
+    <div class="featured-card" *ngFor="let movie of popularMovies" (click)="navigateToMovie(movie.name)">
+      <div class="featured-img-wrap">
+        <img [src]="movie.image" [alt]="movie.name" class="featured-img">
+        <div class="featured-overlay">
+          <span class="genre-tag">{{ movie.type }}</span>
+          <button mat-raised-button class="book-btn">
+            <mat-icon>local_activity</mat-icon> Book Now
+          </button>
+        </div>
+        <div class="rating-badge">
+          <mat-icon>star</mat-icon> {{ movie.rating }}
+        </div>
+      </div>
+      <div class="featured-info">
+        <h3>{{ movie.name }}</h3>
+        <p class="movie-meta">{{ movie.duration }} &nbsp;·&nbsp; {{ movie.type }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-row" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+</div>
+
+<!-- All Movies Grid -->
+<div class="section-wrap section-all">
+  <div class="section-label">
+    <span class="label-line"></span>
+    <span class="label-text">All Films</span>
+    <span class="label-line"></span>
+  </div>
+
+  <div class="movie-grid" *ngIf="!loading">
+    <div class="movie-tile" *ngFor="let movie of movies" (click)="navigateToMovie(movie.name)">
+      <div class="tile-img-wrap">
+        <img [src]="movie.image" [alt]="movie.name" class="tile-img">
+        <div class="tile-hover">
+          <mat-icon>play_circle_filled</mat-icon>
+          <span>View Details</span>
+        </div>
+      </div>
+      <div class="tile-info">
+        <p class="tile-name">{{ movie.name }}</p>
+        <p class="tile-meta">{{ movie.type }} · ⭐ {{ movie.rating }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-grid" *ngIf="loading">
+    <div class="skeleton-tile" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+  </div>
+</div>

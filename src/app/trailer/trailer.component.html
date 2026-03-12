@@ -1,0 +1,31 @@
+<div class="trailer-section">
+  <div class="section-header">
+    <h2>Latest Trailers</h2>
+    <span class="header-line"></span>
+  </div>
+
+  <div class="trailers-list">
+    <div class="trailer-item" *ngFor="let trailer of trailers">
+      <div class="trailer-title-bar">
+        <mat-icon>movie</mat-icon>
+        <h3>{{ trailer.title }}</h3>
+      </div>
+      <div class="trailer-body">
+        <div class="video-wrapper">
+          <iframe [src]="trailer.safeUrl" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="trailer-sidebar">
+          <div class="scene-images">
+            <img *ngFor="let img of trailer.images" [src]="img" [alt]="trailer.title + ' scene'" class="scene-img">
+          </div>
+          <button mat-raised-button class="book-btn" (click)="bookNow(trailer.movieId)">
+            <mat-icon>local_movies</mat-icon>
+            BOOK NOW
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
