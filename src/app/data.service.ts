@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class DataService {
-  private omdbApiKey = '';
+  private omdbApiKey = '6034e904';
   private omdbBaseUrl = 'http://www.omdbapi.com/';
 
   constructor() { }
