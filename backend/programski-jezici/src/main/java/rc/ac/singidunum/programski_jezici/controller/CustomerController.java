@@ -30,11 +30,6 @@ public class CustomerController {
         .orElse(ResponseEntity.notFound().build());
   }
 
-  @GetMapping(path = "/{id}")
-  public ResponseEntity<Customer> getCustomerById(@PathVariable Integer id){
-    return ResponseEntity.of(repository.findById(id));
-  }
-
   @PostMapping
   public Customer createCustomer(@RequestBody Customer model) {
     Customer customer = new Customer();

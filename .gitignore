@@ -42,4 +42,4 @@ testem.log
 Thumbs.db
 /public/assets/img/*.exe
 /public/assets/img/*.msi
-
+backend/programski-jezici/src/main/resources/application.properties
