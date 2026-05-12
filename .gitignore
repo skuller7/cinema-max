@@ -47,3 +47,5 @@ Thumbs.db
 .claude/
 backend/programski-jezici/.claude/
 
+# Sensitive config
+backend/programski-jezici/src/main/resources/application.properties
