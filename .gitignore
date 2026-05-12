@@ -43,3 +43,7 @@ Thumbs.db
 /public/assets/img/*.exe
 /public/assets/img/*.msi
 
+# Claude Code
+.claude/
+backend/programski-jezici/.claude/
+

@@ -30,10 +30,10 @@ public class CustomerController {
         .orElse(ResponseEntity.notFound().build());
   }
 
-  @GetMapping(path = "/{id}")
-  public ResponseEntity<Customer> getCustomerById(@PathVariable Integer id){
-    return ResponseEntity.of(repository.findById(id));
-  }
+//  @GetMapping(path = "/{id}")
+//  public ResponseEntity<Customer> getCustomerById(@PathVariable Integer id){
+//    return ResponseEntity.of(repository.findById(id));
+//  }
 
   @PostMapping
   public Customer createCustomer(@RequestBody Customer model) {
@@ -48,7 +48,7 @@ public class CustomerController {
     return repository.save(customer);
   }
 
-  @PutMapping
+  @PutMapping(path = "/{id}")
   public Customer updateCustomer(@PathVariable Integer id, @RequestBody Customer model) {
     Customer customer = repository.findById(id).orElseThrow();
     customer.setFirstName(model.getFirstName());
@@ -61,7 +61,7 @@ public class CustomerController {
     return repository.save(customer);
   }
 
-  @DeleteMapping
+  @DeleteMapping(path = "/{id}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void deleteCustomer(@PathVariable Integer id) {
     Customer customer = repository.findById(id).orElseThrow();
