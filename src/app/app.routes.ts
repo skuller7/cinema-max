@@ -10,6 +10,7 @@ import { MovieDetailsComponent } from './movie-details/movie-details.component';
 import { TrailerComponent } from './trailer/trailer.component';
 import { ComingSoonComponent } from './coming-soon/coming-soon.component';
 import { GiftCardComponent } from './gift-card/gift-card.component';
+import { AdminComponent } from './admin/admin.component';
 
 export const routes: Routes = [
     {path: '', component: HomeComponent },
@@ -23,5 +24,6 @@ export const routes: Routes = [
     {path: 'search-container', component: SearchContainerComponent},
     {path: 'profile', component: ProfileComponent},
     {path: 'movie/:name', component: MovieDetailsComponent},
+    {path: 'admin', component: AdminComponent},
     {path: '**', redirectTo: ''}
 ];

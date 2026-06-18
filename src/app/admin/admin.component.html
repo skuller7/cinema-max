@@ -1,0 +1,78 @@
+<div style="padding:20px; font-family:sans-serif">
+
+  <h1>Admin Panel</h1>
+
+  <!-- HALLS -->
+  <h2>Halls</h2>
+  <input [(ngModel)]="newHall.name" placeholder="Name">
+  <input [(ngModel)]="newHall.capacity" type="number" placeholder="Capacity">
+  <button (click)="addHall()">Add Hall</button>
+  <table border="1" cellpadding="5">
+    <tr><th>ID</th><th>Name</th><th>Capacity</th><th>Action</th></tr>
+    <tr *ngFor="let h of halls">
+      <td>{{h.id}}</td><td>{{h.name}}</td><td>{{h.capacity}}</td>
+      <td><button (click)="deleteHall(h.id)">Delete</button></td>
+    </tr>
+  </table>
+
+  <!-- CUSTOMERS -->
+  <h2>Customers</h2>
+  <input [(ngModel)]="newCustomer.firstName" placeholder="First name">
+  <input [(ngModel)]="newCustomer.lastName" placeholder="Last name">
+  <input [(ngModel)]="newCustomer.email" placeholder="Email">
+  <input [(ngModel)]="newCustomer.phone" placeholder="Phone">
+  <input [(ngModel)]="newCustomer.umcn" placeholder="UMCN">
+  <input [(ngModel)]="newCustomer.taxId" placeholder="Tax ID">
+  <button (click)="addCustomer()">Add Customer</button>
+  <table border="1" cellpadding="5">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>UMCN</th><th>Tax ID</th><th>Action</th></tr>
+    <tr *ngFor="let c of customers">
+      <td>{{c.id}}</td><td>{{c.firstName}} {{c.lastName}}</td><td>{{c.email}}</td><td>{{c.phone}}</td><td>{{c.umcn}}</td><td>{{c.taxId}}</td>
+      <td><button (click)="deleteCustomer(c.id)">Delete</button></td>
+    </tr>
+  </table>
+
+  <!-- PROJECTIONS -->
+  <h2>Projections</h2>
+  <input [(ngModel)]="newProjection.movieId" placeholder="Movie ID">
+  <input [(ngModel)]="newProjection.time" type="datetime-local" placeholder="Time">
+  <select [(ngModel)]="newProjection.hall.id">
+    <option [value]="0" disabled>Select hall</option>
+    <option *ngFor="let h of halls" [value]="h.id">{{h.name}}</option>
+  </select>
+  <button (click)="addProjection()">Add Projection</button>
+  <table border="1" cellpadding="5">
+    <tr><th>ID</th><th>Movie ID</th><th>Time</th><th>Hall</th><th>Action</th></tr>
+    <tr *ngFor="let p of projections">
+      <td>{{p.id}}</td><td>{{p.movieId}}</td><td>{{p.time}}</td><td>{{p.hall?.name}}</td>
+      <td><button (click)="deleteProjection(p.id)">Delete</button></td>
+    </tr>
+  </table>
+
+  <!-- TICKETS -->
+  <h2>Tickets</h2>
+  <select [(ngModel)]="newTicket.customer.id">
+    <option [value]="0" disabled>Select customer</option>
+    <option *ngFor="let c of customers" [value]="c.id">{{c.firstName}} {{c.lastName}}</option>
+  </select>
+  <select [(ngModel)]="newTicket.projection.id">
+    <option [value]="0" disabled>Select projection</option>
+    <option *ngFor="let p of projections" [value]="p.id">{{p.movieId}} — {{p.time}}</option>
+  </select>
+  <input [(ngModel)]="newTicket.seat" type="number" placeholder="Seat number">
+  <label><input [(ngModel)]="newTicket.paid" type="checkbox"> Paid</label>
+  <button (click)="addTicket()">Add Ticket</button>
+  <table border="1" cellpadding="5">
+    <tr><th>ID</th><th>UUID</th><th>Customer</th><th>Projection</th><th>Seat</th><th>Paid</th><th>Action</th></tr>
+    <tr *ngFor="let t of tickets">
+      <td>{{t.id}}</td>
+      <td style="font-size:11px">{{t.uuid}}</td>
+      <td>{{t.customer?.firstName}} {{t.customer?.lastName}}</td>
+      <td>{{t.projection?.movieId}}</td>
+      <td>{{t.seat}}</td>
+      <td>{{t.paid}}</td>
+      <td><button (click)="deleteTicket(t.id)">Delete</button></td>
+    </tr>
+  </table>
+
+</div>

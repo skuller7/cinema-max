@@ -24,14 +24,14 @@
             <label class="field-label">First Name</label>
             <mat-form-field appearance="outline" class="field-full">
               <mat-icon matPrefix>person</mat-icon>
-              <input matInput placeholder="John" required>
+              <input matInput placeholder="John" [(ngModel)]="user.firstName" name="firstName" required>
             </mat-form-field>
           </div>
           <div class="field-group">
             <label class="field-label">Last Name</label>
             <mat-form-field appearance="outline" class="field-full">
               <mat-icon matPrefix>person</mat-icon>
-              <input matInput placeholder="Doe" required>
+              <input matInput placeholder="Doe" [(ngModel)]="user.lastName" name="lastName" required>
             </mat-form-field>
           </div>
         </div>
@@ -40,7 +40,7 @@
           <label class="field-label">Email Address *</label>
           <mat-form-field appearance="outline" class="field-full">
             <mat-icon matPrefix>email</mat-icon>
-            <input matInput type="email" placeholder="your@email.com" required>
+            <input matInput type="email" placeholder="your@email.com" [(ngModel)]="user.email" name="email" required>
           </mat-form-field>
         </div>
 
@@ -48,7 +48,7 @@
           <label class="field-label">Password *</label>
           <mat-form-field appearance="outline" class="field-full">
             <mat-icon matPrefix>lock</mat-icon>
-            <input matInput type="password" placeholder="Min. 8 characters" minlength="8" required>
+            <input matInput type="password" placeholder="Min. 8 characters" minlength="8" [(ngModel)]="user.password" name="password" required>
             <mat-hint>At least 8 characters</mat-hint>
           </mat-form-field>
         </div>
@@ -58,21 +58,21 @@
             <label class="field-label">Phone Number *</label>
             <mat-form-field appearance="outline" class="field-full">
               <mat-icon matPrefix>phone</mat-icon>
-              <input matInput type="tel" placeholder="+1 234 567 890" required>
+              <input matInput type="tel" placeholder="+1 234 567 890" [(ngModel)]="user.phone" name="phone" required>
             </mat-form-field>
           </div>
           <div class="field-group">
             <label class="field-label">Address *</label>
             <mat-form-field appearance="outline" class="field-full">
               <mat-icon matPrefix>home</mat-icon>
-              <input matInput placeholder="123 Main St" required>
+              <input matInput placeholder="123 Main St" [(ngModel)]="user.address" name="address" required>
             </mat-form-field>
           </div>
         </div>
 
         <div class="gender-group">
           <label class="field-label">Gender</label>
-          <mat-radio-group class="radio-row">
+          <mat-radio-group class="radio-row" [(ngModel)]="user.gender" name="gender">
             <mat-radio-button value="male">Male</mat-radio-button>
             <mat-radio-button value="female">Female</mat-radio-button>
           </mat-radio-group>
