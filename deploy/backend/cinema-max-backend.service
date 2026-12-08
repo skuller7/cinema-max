@@ -1,0 +1,15 @@
+[Unit]
+Description=Cinema Max Spring Boot backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cinemamax
+WorkingDirectory=/opt/cinema-max
+EnvironmentFile=/etc/cinema-max/backend.env
+ExecStart=/usr/bin/java -jar /opt/cinema-max/programski-jezici.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
