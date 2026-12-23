@@ -1,0 +1,25 @@
+name: runner-test
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  github-masina:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ko sam i gde sam
+        run: |
+          whoami
+          hostname
+          pwd
+
+  moja-masina:
+    needs: github-masina
+    runs-on: [self-hosted, prod-tower]
+    steps:
+      - name: Ko sam i gde sam
+        run: |
+          whoami
+          hostname
+          pwd
